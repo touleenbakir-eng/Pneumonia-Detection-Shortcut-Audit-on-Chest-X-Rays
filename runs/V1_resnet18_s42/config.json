@@ -1,0 +1,40 @@
+{
+  "data_root": "/kaggle/input/chest-xray-pneumonia/chest_xray",
+  "splits": "splits.csv",
+  "variant": "V1",
+  "mask_dir": null,
+  "arch": "resnet18",
+  "img_size": 224,
+  "crop_frac": 0.1,
+  "epochs": 20,
+  "freeze_epochs": 2,
+  "warmup_epochs": 1.0,
+  "batch_size": 32,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "dropout": 0.2,
+  "patience": 5,
+  "clip": 1.0,
+  "no_amp": false,
+  "no_class_weights": false,
+  "seed": 42,
+  "num_workers": 2,
+  "cache_size": 512,
+  "subset": 0,
+  "device": "cuda",
+  "out_dir": "runs",
+  "run_name": null,
+  "run_dir": "runs/V1_resnet18_s42",
+  "amp": true,
+  "class_weights": [
+    1.8213320970535278,
+    0.6892030239105225
+  ],
+  "n_params": 11177538,
+  "torch": "2.14.1+cu130",
+  "n_images": {
+    "train": 4047,
+    "val": 873,
+    "test": 904
+  }
+}
