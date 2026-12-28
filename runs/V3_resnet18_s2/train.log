@@ -1,0 +1,27 @@
+12:20:49 | Run V3_resnet18_s2 on cuda (AMP=True); data loaded in 122s
+12:20:49 | Images: train 4047 (pneumonia 72.5%), val 873 (pneumonia 73.5%), test 904 (pneumonia 73.8%)
+12:20:49 | Class weights [normal, pneumonia]: [1.8209999799728394, 0.6890000104904175]
+12:20:49 | Model resnet18: 11.18 M parameters
+12:21:11 | ep  1 [head] train loss 0.5609 acc 0.742 | val loss 0.4435 acc 0.821 AUC 0.9720 F1 0.863 sens 0.765 spec 0.978 | lr 3.00e-04 | 22s  *best*
+12:21:36 | ep  2 [head] train loss 0.3380 acc 0.872 | val loss 0.3492 acc 0.858 AUC 0.9825 F1 0.894 sens 0.813 spec 0.983 | lr 2.98e-04 | 24s  *best*
+12:22:00 | ep  3 [full] train loss 0.2144 acc 0.934 | val loss 0.4245 acc 0.914 AUC 0.9922 F1 0.938 sens 0.889 spec 0.983 | lr 2.92e-04 | 24s  *best*
+12:22:27 | ep  4 [full] train loss 0.1506 acc 0.956 | val loss 0.0886 acc 0.970 AUC 0.9972 F1 0.979 sens 0.967 spec 0.978 | lr 2.82e-04 | 27s  *best*
+12:22:54 | ep  5 [full] train loss 0.1073 acc 0.964 | val loss 0.0689 acc 0.977 AUC 0.9977 F1 0.985 sens 0.992 spec 0.935 | lr 2.68e-04 | 27s  *best*
+12:23:20 | ep  6 [full] train loss 0.0969 acc 0.968 | val loss 0.1278 acc 0.955 AUC 0.9987 F1 0.969 sens 0.939 spec 1.000 | lr 2.52e-04 | 26s  *best*
+12:23:47 | ep  7 [full] train loss 0.0802 acc 0.973 | val loss 0.0554 acc 0.987 AUC 0.9979 F1 0.991 sens 0.994 spec 0.970 | lr 2.32e-04 | 27s
+12:24:13 | ep  8 [full] train loss 0.0665 acc 0.981 | val loss 0.0363 acc 0.983 AUC 0.9992 F1 0.988 sens 0.981 spec 0.987 | lr 2.10e-04 | 26s  *best*
+12:24:39 | ep  9 [full] train loss 0.0582 acc 0.980 | val loss 0.0999 acc 0.962 AUC 0.9995 F1 0.974 sens 0.950 spec 0.996 | lr 1.87e-04 | 26s  *best*
+12:25:04 | ep 10 [full] train loss 0.0330 acc 0.989 | val loss 0.0464 acc 0.986 AUC 0.9989 F1 0.991 sens 0.991 spec 0.974 | lr 1.62e-04 | 26s
+12:25:30 | ep 11 [full] train loss 0.0252 acc 0.992 | val loss 0.0281 acc 0.989 AUC 0.9995 F1 0.992 sens 0.989 spec 0.987 | lr 1.38e-04 | 26s  *best*
+12:25:55 | ep 12 [full] train loss 0.0207 acc 0.993 | val loss 0.0272 acc 0.990 AUC 0.9996 F1 0.993 sens 0.994 spec 0.978 | lr 1.13e-04 | 25s  *best*
+12:26:21 | ep 13 [full] train loss 0.0109 acc 0.996 | val loss 0.0574 acc 0.982 AUC 0.9996 F1 0.987 sens 0.975 spec 1.000 | lr 8.97e-05 | 26s  *best*
+12:26:48 | ep 14 [full] train loss 0.0117 acc 0.996 | val loss 0.0448 acc 0.981 AUC 0.9996 F1 0.987 sens 0.975 spec 0.996 | lr 6.80e-05 | 27s
+12:27:12 | ep 15 [full] train loss 0.0060 acc 0.998 | val loss 0.0538 acc 0.983 AUC 0.9997 F1 0.988 sens 0.977 spec 1.000 | lr 4.84e-05 | 23s  *best*
+12:27:38 | ep 16 [full] train loss 0.0026 acc 1.000 | val loss 0.0318 acc 0.987 AUC 0.9997 F1 0.991 sens 0.986 spec 0.991 | lr 3.16e-05 | 27s  *best*
+12:28:05 | ep 17 [full] train loss 0.0025 acc 0.999 | val loss 0.0431 acc 0.983 AUC 0.9997 F1 0.988 sens 0.978 spec 0.996 | lr 1.81e-05 | 27s  *best*
+12:28:30 | ep 18 [full] train loss 0.0017 acc 1.000 | val loss 0.0426 acc 0.985 AUC 0.9997 F1 0.990 sens 0.981 spec 0.996 | lr 8.13e-06 | 25s  *best*
+12:28:57 | ep 19 [full] train loss 0.0031 acc 1.000 | val loss 0.0338 acc 0.984 AUC 0.9997 F1 0.989 sens 0.981 spec 0.991 | lr 2.05e-06 | 27s  *best*
+12:29:24 | ep 20 [full] train loss 0.0013 acc 1.000 | val loss 0.0460 acc 0.983 AUC 0.9997 F1 0.988 sens 0.978 spec 0.996 | lr 0.00e+00 | 27s
+12:29:32 | Best epoch 19 (val AUC 0.9997); Youden threshold 0.080
+12:29:32 | TEST@youden acc 0.9834 AUC 0.9970 F1 0.9888 sens 0.9910 spec 0.9620 bal.acc 0.9765 ECE 0.0168
+12:29:32 | Saved outputs to runs/V3_resnet18_s2
