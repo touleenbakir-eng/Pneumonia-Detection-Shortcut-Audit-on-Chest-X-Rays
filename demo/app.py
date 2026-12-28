@@ -54,7 +54,8 @@ with gr.Blocks(title="Pneumonia shortcut audit") as demo:
             o1 = gr.Image(label=f"{BASE} Grad-CAM"); t1 = gr.Markdown()
         with gr.Column():
             o2 = gr.Image(label="Comparison Grad-CAM"); t2 = gr.Markdown()
-    ex = sorted(glob.glob(os.path.join(HERE, "examples", "*")))
+    ex = sorted(p for p in glob.glob(os.path.join(HERE, "examples", "*"))
+                if p.lower().endswith((".jpeg", ".jpg", ".png")))    
     if ex:
         gr.Examples([[p] for p in ex], inputs=[inp])
     btn.click(run, [inp, choice], [o1, t1, o2, t2])
