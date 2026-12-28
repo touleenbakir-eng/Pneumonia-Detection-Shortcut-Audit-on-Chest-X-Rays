@@ -2,7 +2,7 @@
   "data_root": "/kaggle/input/chest-xray-pneumonia/chest_xray",
   "splits": "splits.csv",
   "variant": "V0",
-  "mask_dir": null,
+  "mask_dir": "lung_masks",
   "arch": "resnet18",
   "img_size": 224,
   "crop_frac": 0.1,
