@@ -1,5 +1,5 @@
 # Pneumonia Detection Shortcut Audit on Chest X-Rays
-Team: Eman, Touleen, Abdelrahman, Khaled. Advanced Topics in Computer Vision, Option A (Explainable AI).
+Team: Touleen,Eman, Abdelrahman, Khaled. Advanced Topics in Computer Vision, Option A (Explainable AI).
 
 We train a CNN to classify pediatric chest X-rays (Kermany et al., 2018) as Normal or Pneumonia, then use Grad-CAM to check
 whether it looks at the lungs or at shortcuts such as image borders, L/R markers and zero padding. We then remove those cues
