@@ -1,3 +1,4 @@
+
 # Pneumonia Detection Shortcut Audit on Chest X-Rays
 Team: Touleen, Eman, Abdelrahman, Khaled. Advanced Topics in Computer Vision, Option A (Explainable AI).
 
@@ -75,7 +76,7 @@ training, Grad-CAM) so it is the only one needed to reproduce the final results:
 
 ### Demo
 - **Video:** see the demo recording linked in the Release **v1.0** notes (`demo_video.mp4`).
-- **Run it yourself (any computer, CPU is fine):** download `V0_best.pt`, `V2_best.pt`, `V3_best.pt` from Release v1.0 and
+- **Run it yourself (any computer, CPU is fine):** download `bestV0.pt`, `bestV2.pt`, `bestV3.pt` from Release v1.0 and
   save them as `demo/models/V0/best.pt`, `demo/models/V2/best.pt`, `demo/models/V3/best.pt` (the `config.json` and
   `metrics.json` next to them are already in the repo), then:
 ```bash
@@ -86,3 +87,4 @@ python demo/app.py --share                                                     #
 ```
 
 Research use only. The model is not validated for clinical diagnosis.
+
