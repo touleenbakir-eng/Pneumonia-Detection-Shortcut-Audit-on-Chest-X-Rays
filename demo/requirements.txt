@@ -1,0 +1,7 @@
+torch>=2.1
+torchvision>=0.16
+torchxrayvision
+gradio>=4
+numpy
+pillow
+matplotlib
