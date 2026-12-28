@@ -1,4 +1,3 @@
-
 # Pneumonia Detection Shortcut Audit on Chest X-Rays
 Team: Touleen, Eman, Abdelrahman, Khaled. Advanced Topics in Computer Vision, Option A (Explainable AI).
 
@@ -12,7 +11,7 @@ and performance change. A demo shows every prediction together with where the mo
 |---|---|---|
 | **1. Proposal & data** | Problem definition (shortcut learning in pneumonia X-ray classifiers), dataset exploration, removal of 32 duplicate images (5,824 left), patient-grouped 70/15/15 split so no patient appears in two sets | `notebooks/Milestone1_datapreperation.ipynb`, `data/splits.csv`, `reports/` (proposal) |
 | **2. Model & Grad-CAM audit** | ResNet-18 (ImageNet-pretrained, class-weighted loss, AdamW, early stopping), test metrics, Grad-CAM on layer4 with attention metrics (border, padding, lung ratio, pointing game, sanity check); baseline V0 vs border crop V1 | `notebooks/Milestone2_Pneumonia_GradCAM.ipynb`, `reports/` (interim report) |
-| **3. Evaluation, fixes & demo** | Lung masks (TorchXRayVision), lung-masked V2 and no-padding V3, 3 seeds per variant, counterfactual probes, final tables and figures, Gradio demo | `notebooks/Milestone3_Evaluation_Demo.ipynb`, `runs/`, `figures/`, `demo/`, `reports/Final_Technical_Report.pdf` |
+| **3. Evaluation, fixes & demo** | Lung masks (TorchXRayVision), lung-masked V2 and no-padding V3, 3 seeds per variant, counterfactual probes, final tables and figures, Gradio demo | `notebooks/Milestone3_Evaluation_Demo.ipynb`, `runs/`, `figures/`, `demo/`, `reports/Final_Technical.Report.pdf` |
 
 ## Repository layout
 | Path | Content |
@@ -26,7 +25,7 @@ and performance change. A demo shows every prediction together with where the mo
 | `runs/m3_summary.md`, `runs/m3_*.csv` | final Milestone 3 tables (performance, attention, probes; mean ± std over seeds) used in the report |
 | `runs/summary*.md/.csv` | Milestone 2 summary tables (V0, V1, seed 42) |
 | `figures/` | final report and slide figures, plus `mask_qc.png` (lung-mask quality check) |
-| `reports/` | Milestone 1 proposal, Milestone 2 interim report, final technical report (`Final_Technical_Report.pdf`) and final presentation slides |
+| `reports/` | Milestone 1 proposal, Milestone 2 interim report, final technical report (`Final_Technical.Report.pdf`) and final presentation slides |
 
 Model checkpoints (`best.pt`, ~45 MB each) are attached to the GitHub Release **v1.0**, not stored in the repository
 (GitHub's web upload limit is 25 MB per file).
@@ -49,7 +48,7 @@ gray, only the padding pattern kept) for V0, V1 and V3. A model that does not us
 Milestone 2 (V0, seed 42): test AUC 0.995, F1 0.987, sensitivity 0.985, specificity 0.970. Pneumonia X-rays are more often
 wider than tall, so they get more padding (34% vs 18% of the input); the padding amount alone predicts pneumonia with AUC 0.87.
 Milestone 3 (ResNet-18, 3 seeds, mean ± std), full tables in `runs/m3_summary.md` and the full analysis in
-`reports/Final_Technical_Report.pdf`:
+`reports/Final_Technical.Report.pdf`:
 
 | Variant | Test AUC | Specificity (official-110 subset) | Border attention | Lung ratio (lung area) | Pointing game |
 |---|---|---|---|---|---|
@@ -77,14 +76,13 @@ training, Grad-CAM) so it is the only one needed to reproduce the final results:
 ### Demo
 - **Video:** see the demo recording linked in the Release **v1.0** notes (`demo_video.mp4`).
 - **Run it yourself (any computer, CPU is fine):** download `bestV0.pt`, `bestV2.pt`, `bestV3.pt` from Release v1.0 and
-  save them as `demo/models/V0/best.pt`, `demo/models/V2/best.pt`, `demo/models/V3/best.pt` (the `config.json` and
-  `metrics.json` next to them are already in the repo), then:
+  save them as `best.pt` in `demo/models/V0_resnet18_s42/`, `demo/models/V2_resnet18_s42/` and
+  `demo/models/V3_resnet18_s42/` respectively (the `config.json` and `metrics.json` next to them are already in the repo), then:
 ```bash
 pip install -r demo/requirements.txt
-# put best.pt, config.json, metrics.json of each model in demo/models/<name>/ (see demo/models/README.md)
-python demo/predict.py --model demo/models/V0 --image path/to/xray.jpeg      # JSON + Grad-CAM overlay PNG
+# each demo/models/<run>/ folder needs best.pt, config.json, metrics.json (see demo/models/README.md)
+python demo/predict.py --model demo/models/V0_resnet18_s42 --image path/to/xray.jpeg      # JSON + Grad-CAM overlay PNG
 python demo/app.py --share                                                     # Gradio web app
 ```
 
 Research use only. The model is not validated for clinical diagnosis.
-
