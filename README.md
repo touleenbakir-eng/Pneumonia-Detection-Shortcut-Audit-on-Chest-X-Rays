@@ -74,7 +74,7 @@ training, Grad-CAM) so it is the only one needed to reproduce the final results:
    skipped, so after a disconnect just run all again. Part 10 prints a public Gradio link for the demo.
 
 ### Demo
-- **Video:** see the demo recording linked in the Release **v1.0** notes (`demo_video.mp4`).
+- **Video:** `demo.mov` in Release **v1.0** (https://github.com/touleenbakir-eng/Pneumonia-Detection-Shortcut-Audit-on-Chest-X-Rays/releases/tag/v1.0): a 5-minute walkthrough of the app on a normal and a pneumonia X-ray.
 - **Run it yourself (any computer, CPU is fine):** download `bestV0.pt`, `bestV2.pt`, `bestV3.pt` from Release v1.0 and
   save them as `best.pt` in `demo/models/V0_resnet18_s42/`, `demo/models/V2_resnet18_s42/` and
   `demo/models/V3_resnet18_s42/` respectively (the `config.json` and `metrics.json` next to them are already in the repo), then:
