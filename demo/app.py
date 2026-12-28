@@ -17,11 +17,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from xai_core import LoadedModel, predict, segment_lungs  # noqa: E402
 
-MODELS = {os.path.basename(d): LoadedModel(d) for d in sorted(glob.glob(os.path.join(HERE, "models", "*")))
-          if os.path.exists(os.path.join(d, "best.pt"))}
-if not MODELS:
+_loaded = [LoadedModel(d) for d in sorted(glob.glob(os.path.join(HERE, "models", "*")))
+           if os.path.exists(os.path.join(d, "best.pt"))]
+if not _loaded:
     sys.exit("No models found: copy best.pt, config.json and metrics.json of a run into demo/models/<name>/")
-BASE = "V0" if "V0" in MODELS else next(iter(MODELS))
+MODELS = {m.name: m for m in _loaded}  # readable names, e.g. "V2 lung-masked"
+BASE = next((n for n, m in MODELS.items() if m.variant == "V0"), next(iter(MODELS)))
 
 
 def text(r):
